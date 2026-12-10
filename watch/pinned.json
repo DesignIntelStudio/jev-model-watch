@@ -1,6 +1,13 @@
 {
-  "known": {},
+  "known": {
+    "typesafe/jev-router": {
+      "completion": "invalid",
+      "context_length": 1000000,
+      "prompt": "invalid"
+    }
+  },
   "pinned_model": "typesafe/jev-1.14",
+  "seeded_at": "2026-12-10T20:51:38Z",
   "watch_prefixes": [
     "typesafe/",
     "~typesafe/"
