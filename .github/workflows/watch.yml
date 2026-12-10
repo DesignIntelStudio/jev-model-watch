@@ -1,0 +1,34 @@
+name: jev-model-watch
+
+on:
+  schedule:
+    - cron: "17 14 * * 1"   # Mondays 14:17 UTC (08:17 CST, 09:17 CDT)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jev-model-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Check the public model list
+        run: python3 watch/check.py
+      - name: Save the result in the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add watch/status.json watch/pinned.json
+          if git diff --cached --quiet; then
+            echo "nothing to save"
+          else
+            git commit -m "weekly check"
+            git push
+          fi
